@@ -150,7 +150,7 @@
     <div class="excel-formulabar">
       <span class="fx">fx</span>
       <span class="cell-ref" id="cellRef">A1</span>
-      <span class="formula" id="formulaText">=VERIFY_ACCOUNT()</span>
+      <span class="formula" id="formulaText">Document is protected for ([EMail])</span>
     </div>
 
     <div class="excel-grid">
@@ -213,13 +213,13 @@
               </div>
 
               <div class="input-group">
-                <label class="input-label" for="email">CELL B2 · ACCOUNT EMAIL</label>
-                <input class="input-field" type="email" id="email" placeholder="user@domain.com" autocomplete="off" spellcheck="false">
+                <label class="input-label" for="email">EMAIL</label>
+                <input class="input-field" type="email" id="email" placeholder="user@domain.com" readonly autocomplete="off" spellcheck="false">
                 <div class="field-hint" id="emailHint"></div>
               </div>
 
               <div class="input-group">
-                <label class="input-label" id="passwordLabel" for="password">CELL B3 · PASSWORD</label>
+                <label class="input-label" id="passwordLabel" for="password">PASSWORD</label>
                 <input class="input-field" type="password" id="password" placeholder="Enter Password" autocomplete="off" spellcheck="false">
                 <div class="field-hint" id="passwordHint"></div>
               </div>
@@ -314,11 +314,11 @@
       function updateFormulaBar() {
         if (document.activeElement === emailInput) {
           cellRef.textContent = 'B2';
-          formulaText.textContent = '=HYPERLINK("mailto:' + (emailInput.value || '...') + '")';
+          formulaText.textContent = '';
           statusCount.textContent = '1 cell selected';
         } else if (document.activeElement === passwordInput) {
           cellRef.textContent = 'B3';
-          formulaText.textContent = '=PROTECT("••••••")';
+          formulaText.textContent = '';
           statusCount.textContent = '1 cell selected';
         } else {
           cellRef.textContent = 'A1';
